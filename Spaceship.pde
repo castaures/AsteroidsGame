@@ -8,8 +8,8 @@ class Spaceship extends Floater
     
     myColor = color(255, 255, 255);
     
-    myCenterX = 800;
-    myCenterY = 800;
+    myCenterX = 400;
+    myCenterY = 400;
     
     myXspeed = 0;   
     myYspeed = 0;
@@ -23,5 +23,13 @@ class Spaceship extends Floater
     myCenterX = Math.random() * 800;
     myCenterY = Math.random() * 800;
     myPointDirection = Math.random() * 360;
+  }
+  
+  public double getX(){
+    return myCenterX;
+  }
+  
+  public double getY(){
+    return myCenterY;
   }
 }

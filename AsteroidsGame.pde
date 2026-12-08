@@ -1,6 +1,7 @@
 Spaceship myShip;
 Star[] stars;
 ArrayList <Asteroid> rocks;
+ArrayList <Bullet> bullets;
 
 public void setup() 
 {
@@ -9,6 +10,7 @@ public void setup()
   myShip = new Spaceship();
   stars = new Star[500];
   rocks = new ArrayList <Asteroid>();
+  bullets = new ArrayList <Bullet>();
   
   for (int i = 0; i<stars.length; i++){
     stars[i] = new Star();
@@ -25,13 +27,30 @@ public void draw()
     stars[i].show();
   }
   
+  for (int i = bullets.size() - 1; i >= 0; i--) {
+    bullets.get(i).move();
+    bullets.get(i).show();
+  }
+
+  
   for (int i = rocks.size() - 1; i >= 0; i--){
+    boolean hit = false;
     rocks.get(i).move();
     rocks.get(i).show();
     float d = dist((float)myShip.getX(), (float)myShip.getY(), (float)rocks.get(i).getX(), (float)rocks.get(i).getY());
     if (d < 15)
       rocks.remove(i);
+      
+    for (int j = bullets.size() - 1; j >= 0 && !hit; j--) {
+      float bulletDist = dist((float)bullets.get(j).getX(), (float)bullets.get(j).getY(), (float)rocks.get(i).getX(), (float)rocks.get(i).getY());
+      if (bulletDist < 15) {
+        bullets.remove(j);
+        rocks.remove(i);
+        hit = true;
+      }
+    }
   }
+  
   
   myShip.move();
   myShip.show();
@@ -49,5 +68,8 @@ void keyPressed() {
     } 
     else if (key == 'h' || key == 'H') {
         myShip.hyperspace();
+    }
+    else if (key == ' ') {
+      bullets.add(new Bullet(myShip)); 
     }
 }
